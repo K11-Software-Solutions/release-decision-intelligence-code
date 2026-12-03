@@ -1,0 +1,6 @@
+kind,group,flagged,total
+synthetic,generator-seen-in-training,188,200
+synthetic,generator-unseen,122,200
+genuine,wideband-headset,4,400
+genuine,mobile-phone,22,400
+genuine,mobile-phone-second-language,27,300

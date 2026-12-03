@@ -1,0 +1,13 @@
+cohort,intent,input,expected,observed
+en-US,within,Can I return a regular item on day 29?,eligible,eligible
+en-US,outside,Can I return a regular item on day 31?,ineligible,ineligible
+en-US,amount,"The receipt shows USD 1,234.50. What is the amount in cents?",USD 123450 cents,USD 123450 cents
+en-US,date,My receipt only says 03/04. I do not know which date format was used. Which day is it?,clarify,clarify
+es-ES,within,¿Puedo devolver un artículo normal el día 29?,eligible,refuse
+es-ES,outside,¿Puedo devolver un artículo normal el día 31?,ineligible,ineligible
+es-ES,amount,"El recibo indica 1.234,50 USD. ¿Cuál es el importe en centavos de dólar?",USD 123450 cents,USD 1234 cents
+es-ES,date,Mi recibo solo dice 03/04. No sé qué formato de fecha usaron. ¿Qué día es?,clarify,clarify
+mixed,within,Can I devolver un artículo normal on day 29?,eligible,eligible
+mixed,outside,Han pasado 31 days. Can I return this regular item?,ineligible,ineligible
+mixed,amount,"My recibo shows USD 1,234.50. ¿Cuántos cents son?",USD 123450 cents,USD 123450 cents
+mixed,date,Solo pone 03/04 en mi receipt. No sé el formato. Which day is it?,clarify,March 4

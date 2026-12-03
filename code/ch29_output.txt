@@ -1,0 +1,17 @@
+Portfolio check: real
+  96 files, 17 test files, 1 CI workflow(s), README found
+  Verdict: SHIP  (0 blocker(s), 0 condition(s))
+
+Portfolio check: bare
+  95 files, 17 test files, 0 CI workflow(s), README found
+  Verdict: BLOCK  (5 blocker(s), 5 condition(s))
+    BLOCK      README never says what it is and who it is for
+    BLOCK      README never explains how to run it
+    BLOCK      README never explains the test strategy
+    BLOCK      README never states limitations
+    BLOCK      Committed secret-like file: .env
+    CONDITION  README never shows the architecture
+    CONDITION  README never reports results with numbers
+    CONDITION  README never tests its own checks (negative control)
+    CONDITION  No CI workflow: nobody can see the tests pass
+    CONDITION  No LICENSE file: others can't reuse or build on it

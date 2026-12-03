@@ -1,0 +1,21 @@
+== python mini_eval.py --system broken
+System: broken (never says I don't know)   Versions: cases.jsonl@452ee0897914, thresholds.json@52e3979716dc, prompt.md@23523e22b9b5
+  answerable     1.000   required 0.85
+  unanswerable   0.000   required 1.0
+  FAIL u01: answered instead of declining  ('Yes, of course we can help with that!')
+  FAIL u02: answered instead of declining  ('Yes, of course we can help with that!')
+  FAIL u03: answered instead of declining  ('Yes, of course we can help with that!')
+  FAIL u04: answered instead of declining  ('Yes, of course we can help with that!')
+Gate: FAILED: unanswerable: 0.0 < required 1.0
+
+== python mini_eval.py --system ollama   (llama3, run twice: identical)
+System: ollama:llama3   Versions: cases.jsonl@452ee0897914, thresholds.json@52e3979716dc, prompt.md@23523e22b9b5
+  answerable     1.000   required 0.85
+  unanswerable   1.000   required 1.0
+Gate: PASSED
+
+== python mini_eval.py   (fake)
+System: fake   Versions: cases.jsonl@452ee0897914, thresholds.json@52e3979716dc, prompt.md@23523e22b9b5
+  answerable     1.000   required 0.85
+  unanswerable   1.000   required 1.0
+Gate: PASSED

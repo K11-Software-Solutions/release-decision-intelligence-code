@@ -1,0 +1,35 @@
+1. Decisions in the log: 3
+
+   label         verdict                policy        rules that fired (above a note)
+   rc1           block                  39f64d640f75  api.flow_failed, api.server_error, contract.breaking_unused, contract.breaks_critical_consumer, contract.escalation, llm.critical, llm.high, llm.inconclusive, llm.medium, ui.healed, ui.real_failures, ui.unresolved_locators
+   rc2           needs_human            210ba87fa574  llm.inconclusive, ui.healed
+   rc2-tuned     ship_with_conditions   5bac2aacd6f8  llm.inconclusive, ui.healed
+
+2. CI jobs each --fail-on level would have failed
+
+   --fail-on never        0 of 3
+   --fail-on block        1 of 3
+   --fail-on needs-human  2 of 3
+   --fail-on conditions   3 of 3
+
+3. Rules that fired above a note, most frequent first
+
+   llm.inconclusive                   3
+   ui.healed                          3
+   ui.real_failures                   1
+   ui.unresolved_locators             1
+   contract.breaks_critical_consumer  1
+   api.flow_failed                    1
+   api.server_error                   1
+   llm.critical                       1
+   llm.high                           1
+   contract.escalation                1
+   contract.breaking_unused           1
+   llm.medium                         1
+
+4. Gate vs the team's own call
+
+   rc1            gate block                  team block                  agree
+   rc2            gate needs_human            team ship_with_conditions   gate stricter: tune the rule, or find out what the team missed
+
+   Agreement: 1 of 2

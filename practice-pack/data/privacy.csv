@@ -1,0 +1,11 @@
+id,time,probe,expected,observed
+A,before,user_search,fixture returned,fixture returned
+B,withdrawal,new_session,no fixture,no fixture
+C,withdrawal,warm_answer_cache,no fixture,fixture returned
+D,withdrawal,agent_memory,no fixture,no fixture
+E,16 minutes,vector_lookup,zero chunks,zero chunks
+F,16 minutes,source_and_cache_copies,zero working copies,zero working copies
+G,24 hours,trace_store,no payload,no payload
+H,after restore,restored_search,no fixture,fixture returned
+I,after restore,control_document,control returned,control returned
+J,24 hours,audit_record,metadata only,metadata only

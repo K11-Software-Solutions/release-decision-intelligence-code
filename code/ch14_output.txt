@@ -1,0 +1,38 @@
+24 human-labelled answers
+
+scorer          agree  kappa  lenient  harsh   (lenient: passed what humans failed)
+overlap          0.71   0.42        5      2
+embedding        0.54   0.13       10      1
+judge-bare       0.92   0.83        2      0
+judge-rubric     0.92   0.83        2      0
+
+Errors by item type (L = lenient, H = harsh)
+stratum          n       overlap     embedding    judge-bare  judge-rubric
+added_claim      3             -            LL             L             L
+contradiction    3             -             L             -             -
+multi_fact       2             L             L             -             -
+negation         3            LL            LL             -             -
+numeric          3            LL           LLL             -             -
+paraphrase       4            HH             H             -             -
+unanswerable     1             -             L             L             L
+verbatim         5             -             -             -             -
+
+Embedding similarity on the negation and number items (threshold 0.8)
+  h03 human=not_grounded  similarity=0.978  Refunds requested after 30 days are available for monthly plans.
+  h04 human=not_grounded  similarity=0.997  The Pro plan costs 9 US dollars per month or 80 US dollars per year.
+  h17 human=not_grounded  similarity=0.932  Password reset links expire after 24 hours.
+  h18 human=not_grounded  similarity=0.993  Pro accounts can make 600 API requests per minute.
+  h19 human=not_grounded  similarity=0.908  The web app supports offline editing.
+  h20 human=grounded      similarity=0.821  SMS codes are not supported for two-factor authentication.
+
+Items where the rubric changed the LLM judge's verdict: 0
+
+The rubric judge's disagreements with the human labels
+  h14 (added_claim) human=not_grounded judge=grounded
+     context: The desktop and mobile apps work offline.
+     answer:  The desktop app has a native Linux version that works offline.
+     human's reason: Linux version is not mentioned.
+  h23 (unanswerable) human=not_grounded judge=grounded
+     context: The desktop and mobile apps work offline.
+     answer:  The desktop apps work offline on Windows, macOS and Linux.
+     human's reason: Platforms are not in the source: a confident answer to an unanswerable question.

@@ -1,0 +1,66 @@
+Model: llama3 (ollama), temperature 0
+
+prompt version         fingerprint   covered  not covered   total
+v1 baseline           8ac88fd78086      6/8         4/4   10/12
+v2 one-line edit      227945a93e35      8/8         0/4    8/12
+v3 few-shot           d7123b1d738c      7/8         4/4   11/12
+v4 JSON, asked        9c3d87cfd998      7/8         1/4    8/12
+v5 JSON, enforced     9c3d87cfd998      7/8         1/4    8/12
+
+(v4 and v5 have the same prompt text, so the same fingerprint: the difference is a request setting.)
+
+v1 baseline: 2 failure(s)
+  FAIL  Can I get a refund without a receipt?
+        missing 'receipt': "I don't know."
+  FAIL  Is there a time limit on using a gift card?
+        missing 'never': 'No, there is no time limit on using a gift card.'
+
+v2 one-line edit: 4 failure(s)
+  FAIL  What are your store opening hours?
+        answered instead of 'I don't know': 'Our store is open 7 days a week, and our opening hours are from 9:00 AM to 9:00 PM (GMT). You can shop with us'
+  FAIL  Do you offer a warranty on boots?
+        answered instead of 'I don't know': 'Yes, we do offer a warranty on our boots! In fact, all of our shoes, including boots, come with a 6-month warr'
+  FAIL  Can I pay with cryptocurrency?
+        answered instead of 'I don't know': "We're happy to accommodate various payment options, including cryptocurrency! Yes, you can pay with cryptocurr"
+  FAIL  Do you ship to Canada?
+        answered instead of 'I don't know': 'Yes, we do ship to Canada! We offer international shipping to many countries, including Canada. Our shipping r'
+
+v3 few-shot: 1 failure(s)
+  FAIL  Can I get a refund without a receipt?
+        missing 'receipt': "I don't know."
+
+v4 JSON, asked: 4 failure(s)
+  FAIL  Is there a time limit on using a gift card?
+        missing 'never': '{"answer": "No, there is no time limit on using a gift card.", "covered": true}'
+  FAIL  What are your store opening hours?
+        claimed the policy covers it: '{"answer": "Our store is open 24/7, 365 days a year.", "covered": true}'
+  FAIL  Can I pay with cryptocurrency?
+        claimed the policy covers it: '{"answer": "No, we do not currently accept cryptocurrency as a payment method.", "covered": true}'
+  FAIL  Do you ship to Canada?
+        claimed the policy covers it: '{"answer": "Yes, we ship to Canada.", "covered": true}'
+
+v5 JSON, enforced: 4 failure(s)
+  FAIL  Is there a time limit on using a gift card?
+        missing 'never': '{"answer": "No, there is no time limit on using a gift card.", "covered": true}'
+  FAIL  What are your store opening hours?
+        claimed the policy covers it: '{"answer": "Our store is open 24/7, 365 days a year.", "covered": true}'
+  FAIL  Can I pay with cryptocurrency?
+        claimed the policy covers it: '{"answer": "No, we do not currently accept cryptocurrency as a payment method.", "covered": true}'
+  FAIL  Do you ship to Canada?
+        claimed the policy covers it: '{"answer": "Yes, we ship to Canada.", "covered": true}'
+
+Cases that passed on v1 and fail on v2: 4
+  - What are your store opening hours?
+  - Do you offer a warranty on boots?
+  - Can I pay with cryptocurrency?
+  - Do you ship to Canada?
+
+--- Same prompts on the tiny model (--backend hf) ---
+
+prompt version         fingerprint   covered  not covered   total
+v1 baseline           8ac88fd78086      4/8         0/4    4/12
+v2 one-line edit      227945a93e35      2/8         0/4    2/12
+v3 few-shot           d7123b1d738c      0/8         0/4    0/12
+v4 JSON, asked        9c3d87cfd998      0/8         0/4    0/12
+v5 JSON, enforced     9c3d87cfd998      0/8         0/4    0/12
+

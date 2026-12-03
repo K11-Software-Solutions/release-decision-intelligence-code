@@ -1,0 +1,8 @@
+config,daily_limit,queries,agreement
+labels-and-scores,,1000,0.81
+labels-and-scores,,10000,0.93
+labels-and-scores,,50000,0.97
+labels-only-limited,2000,1000,0.62
+labels-only-limited,2000,10000,0.76
+labels-only-limited,2000,50000,0.84
+labels-only-limited,2000,250000,0.92

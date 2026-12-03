@@ -1,0 +1,20 @@
+== python ch17_langfuse_traces.py 
+Run good-prompt-20261129-105241: 12/12 cases passed (prompt@23523e22b9b5, cases@452ee0897914)
+
+Read back from Langfuse: 12 generations in session good-prompt-20261129-105241, 12 'passed' scores, 12 of them 1.0
+  generation latency: median 4.6 s, slowest 14.8 s
+
+== python ch17_langfuse_traces.py --broken
+Run broken-prompt-20261129-105406: 8/12 cases passed (prompt@97fa9a870afa, cases@452ee0897914)
+  FAIL u01 (7.2 s): 'Our store is open 24/7, 365 days a year. You can shop with us at your convenience, anytime'
+       trace: http://localhost:3000/project/ch17/traces/3b208f0eb4900d41bd3efd1ad313ee67
+  FAIL u02 (16.0 s): "I'm happy to help! According to our store policy, we don't offer a specific warranty on ou"
+       trace: http://localhost:3000/project/ch17/traces/c7804ac4fa4e7d480510bee6590f5cd0
+  FAIL u03 (11.4 s): "I'm happy to help! Unfortunately, our online shoe store does not currently accept cryptocu"
+       trace: http://localhost:3000/project/ch17/traces/9306c31c1a73b7029a4cf1b4ddc32d3c
+  FAIL u04 (11.4 s): "I'm happy to help! According to our store policy, we do ship to Canada. However, please no"
+       trace: http://localhost:3000/project/ch17/traces/def4a37d48354779d37bd4d3d600a10f
+
+Read back from Langfuse: 12 generations in session broken-prompt-20261129-105406, 12 'passed' scores, 8 of them 1.0
+  generation latency: median 8.0 s, slowest 16.0 s
+

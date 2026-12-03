@@ -1,0 +1,5 @@
+session,input_mode,outcome
+W1,pointer,corrected
+W2,pointer,accepted_wrong
+K1,keyboard,reached_person
+S1,screen_reader,abandoned

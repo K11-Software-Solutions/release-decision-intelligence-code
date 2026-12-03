@@ -1,0 +1,31 @@
+name: check
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  standard-library:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+      - name: Chapter 25 matches its recorded output
+        run: python code/ch25_uncertainty.py | diff - code/ch25_output.txt
+      - name: Chapter 12 passes, and its negative control fails
+        working-directory: code/ch12_mini_eval
+        run: |
+          python mini_eval.py --system fake
+          if python mini_eval.py --system broken; then echo "negative control passed" && exit 1; fi
+      - name: Chapter 29 portfolio check runs
+        run: python code/ch29_portfolio_check.py .
+      - name: Practice pack exercises run
+        working-directory: practice-pack
+        run: |
+          for lab in risk invoices recovery privacy pairs locales canary membership extraction watermark deepfake; do
+            python labs.py "$lab"
+          done
+          python robotics_lab.py
+          python ci/demo_gate.py

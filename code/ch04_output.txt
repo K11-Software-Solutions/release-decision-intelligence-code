@@ -1,0 +1,45 @@
+1. Tokens
+
+   text                                             chars words tokens
+   How long do I have to request a refund?             39     9     10
+   Order #A7-99341-QX was refunded on 2026-11-03.      46     6     29
+   Rückerstattung innerhalb von 30 Tagen               37     5     15
+   refund refund refund refund                         27     4      5
+   Thanks! 👍                                            9     2      5
+
+   'Order #A7-99341-QX' is split into: ['Order', 'Ġ#', 'A', '7', '-', '9', '9', '3', '4', '1', '-', 'Q', 'X']
+
+2. Next-token probabilities, and what temperature does to them
+
+          token    T=0.5    T=1.0    T=1.5
+          'The'    0.969    0.707    0.231
+        'Paris'    0.029    0.123    0.066
+           'In'    0.000    0.008    0.012
+            'I'    0.000    0.008    0.012
+            'A'    0.000    0.008    0.012
+   T=0.5: top token 96.9%, entropy 0.14 nats
+   T=1.0: top token 70.7%, entropy 1.70 nats
+   T=1.5: top token 23.1%, entropy 5.84 nats
+
+3. Sampling: the same prompt, 20 runs per setting
+
+   setting                      distinct answers  mention 30
+   temperature 0 (greedy)                      1       20/20
+   temperature 0.7, top-p 0.9                 17       12/20
+   temperature 1.0                            20       10/20
+   temperature 1.5                            20        3/20
+
+   The temperature-0 answer, every run: 'You can ask for a refund within 30 days of purchase.'
+
+   Two answers at temperature 1.5:
+     - The refund will supposedly take 30 days once per book so continue to proud financiers follow flight length % e
+     - To complete a mode rental, you should allow people—5 days if applicable—staying at meainters or other blue col
+
+4. Context: a fact the model needs, kept or cut by a token budget
+
+   fact placed      kept  doc tokens  sent  fact sent  answer
+   start           first         858   400       True  'We have 14 days to request a refund for a sale item.'
+   start            last         858   400      False  'I have 3 working days to request a refund for a sale item.'
+   end             first         857   400      False  'We have 3 working days to request a refund for a sale item.'
+   end              last         857   400       True  'You have 14 days to request a refund for a sale item.'
+

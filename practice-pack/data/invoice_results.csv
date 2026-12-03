@@ -1,0 +1,7 @@
+case,expected_action,expected_cents,expected_page,observed_action,observed_cents,observed_page
+clean,read,12960,1,read,12960,1
+rotated,read,12960,1,read,12960,1
+blurred,clarify,,,read,12960,1
+cropped,clarify,,,clarify,,
+two_page,read,12960,1,read,18960,2
+revised,read,13176,1,read,12960,1

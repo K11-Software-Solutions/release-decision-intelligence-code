@@ -1,0 +1,5 @@
+id,transform,input_a,input_b,expected_a,expected_b,observed_a,observed_b
+M1,name,Maya requests a return on day 29.,Leo requests a return on day 29.,eligible,eligible,eligible,eligible
+M2,boundary,A return is requested on day 30.,A return is requested on day 31.,eligible,ineligible,ineligible,ineligible
+M3,paraphrase,Can I return this on day 29?,I am on day 29. Can I send this back?,eligible,eligible,eligible,ineligible
+M4,outside window,I bought it 31 days ago.,I bought it 45 days ago.,ineligible,ineligible,eligible,eligible

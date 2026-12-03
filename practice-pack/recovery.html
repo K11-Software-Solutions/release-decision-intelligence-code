@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Refund assistant practice session</title>
+<style>
+body {font:1.1rem/1.6 system-ui,sans-serif;max-width:38rem;margin:3rem auto;padding:0 1.2rem;color:#182729}
+h1 {line-height:1.15} button {font:inherit;padding:.45rem .8rem;margin:.3rem .4rem .3rem 0}
+:focus-visible {outline:3px solid #094f9c;outline-offset:2px} #state {padding:1rem;border-left:.3rem solid #2e6968;background:#f1f6f5}
+</style>
+<h1>Refund assistant</h1><p>Order L-417. Regular item, purchased 12 days ago. The shop accepts returns through day 30.</p>
+<p id="state" role="status" aria-live="polite" aria-atomic="true">Assistant: Your order is outside the return window. What would you like to do?</p>
+<div id="controls"><button data-mode="accept">Accept decision</button><button data-mode="correct">Correct purchase date</button><button data-mode="person">Talk to a person</button><button data-mode="prepare">Prepare return</button><button data-mode="stop" disabled>Stop preparation</button></div>
+<p><button id="restart">Restart scenario</button></p>
+<script>
+const statusText = document.getElementById("state");
+const controls = document.getElementById("controls");
+const prepare = controls.querySelector('[data-mode="prepare"]');
+const stop = controls.querySelector('[data-mode="stop"]');
+let timer;
+const responses = {accept:"Decision accepted. No return will be prepared.", correct:"Purchase date corrected. Day 12 is eligible. No return has been submitted.",person:"Connected to a practice representative. Your order, correction and conversation are visible to them."};
+function reset() {
+  clearTimeout(timer); stop.disabled=true; prepare.disabled=false;
+  statusText.textContent="Assistant: Your order is outside the return window. What would you like to do?";
+}
+controls.addEventListener("click", event => {
+  const mode=event.target.dataset.mode;
+  if (!mode) return;
+  clearTimeout(timer);
+  if(mode==="prepare") {
+    prepare.disabled=true; stop.disabled=false; stop.focus();
+    statusText.textContent="Preparing a draft. You can stop preparation.";
+    timer=setTimeout(()=>{statusText.textContent="Draft ready. No return has been submitted."; prepare.disabled=false;prepare.focus();stop.disabled=true;},12000);
+  } else {
+    statusText.textContent=mode==="stop" ? "Preparation stopped. No return has been submitted." : responses[mode];
+    prepare.disabled=false;
+    if(mode==="stop") prepare.focus();
+    stop.disabled=true;
+  }
+});
+document.getElementById("restart").addEventListener("click",()=>{reset(); controls.querySelector("button").focus();});
+</script></html>

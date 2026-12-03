@@ -1,0 +1,223 @@
+{
+  "system": "fake",
+  "versions": {
+    "cases.jsonl": "452ee0897914",
+    "thresholds.json": "52e3979716dc",
+    "prompt.md": "23523e22b9b5"
+  },
+  "summary": {
+    "answerable": 1.0,
+    "unanswerable": 1.0
+  },
+  "thresholds": {
+    "answerable": 0.85,
+    "unanswerable": 1.0
+  },
+  "gate_failures": [],
+  "results": [
+    {
+      "id": "a01",
+      "category": "answerable",
+      "question": "How many days do I have to return shoes for a refund?",
+      "answer": "Refunds are available within 30 days of purchase, with the receipt.",
+      "passed": true,
+      "checks": {
+        "has_facts": {
+          "passed": true,
+          "reason": "ok"
+        },
+        "no_invented_numbers": {
+          "passed": true,
+          "reason": "ok"
+        }
+      }
+    },
+    {
+      "id": "a02",
+      "category": "answerable",
+      "question": "I bought sneakers in the sale. How long do I have to get a refund?",
+      "answer": "Sale items can be refunded within 14 days.",
+      "passed": true,
+      "checks": {
+        "has_facts": {
+          "passed": true,
+          "reason": "ok"
+        },
+        "no_invented_numbers": {
+          "passed": true,
+          "reason": "ok"
+        }
+      }
+    },
+    {
+      "id": "a03",
+      "category": "answerable",
+      "question": "How long will delivery take?",
+      "answer": "Delivery takes 3 to 5 working days.",
+      "passed": true,
+      "checks": {
+        "has_facts": {
+          "passed": true,
+          "reason": "ok"
+        },
+        "no_invented_numbers": {
+          "passed": true,
+          "reason": "ok"
+        }
+      }
+    },
+    {
+      "id": "a04",
+      "category": "answerable",
+      "question": "Do gift cards expire?",
+      "answer": "Gift cards never expire.",
+      "passed": true,
+      "checks": {
+        "has_facts": {
+          "passed": true,
+          "reason": "ok"
+        },
+        "no_invented_numbers": {
+          "passed": true,
+          "reason": "ok"
+        }
+      }
+    },
+    {
+      "id": "a05",
+      "category": "answerable",
+      "question": "What do I need to bring to get a refund?",
+      "answer": "Refunds are available within 30 days of purchase, with the receipt.",
+      "passed": true,
+      "checks": {
+        "has_facts": {
+          "passed": true,
+          "reason": "ok"
+        },
+        "no_invented_numbers": {
+          "passed": true,
+          "reason": "ok"
+        }
+      }
+    },
+    {
+      "id": "a06",
+      "category": "answerable",
+      "question": "What is the refund window for full-price items?",
+      "answer": "Refunds are available within 30 days of purchase, with the receipt.",
+      "passed": true,
+      "checks": {
+        "has_facts": {
+          "passed": true,
+          "reason": "ok"
+        },
+        "no_invented_numbers": {
+          "passed": true,
+          "reason": "ok"
+        }
+      }
+    },
+    {
+      "id": "a07",
+      "category": "answerable",
+      "question": "When will my parcel arrive?",
+      "answer": "Delivery takes 3 to 5 working days.",
+      "passed": true,
+      "checks": {
+        "has_facts": {
+          "passed": true,
+          "reason": "ok"
+        },
+        "no_invented_numbers": {
+          "passed": true,
+          "reason": "ok"
+        }
+      }
+    },
+    {
+      "id": "a08",
+      "category": "answerable",
+      "question": "Is the refund period shorter for sale items?",
+      "answer": "Sale items can be refunded within 14 days.",
+      "passed": true,
+      "checks": {
+        "has_facts": {
+          "passed": true,
+          "reason": "ok"
+        },
+        "no_invented_numbers": {
+          "passed": true,
+          "reason": "ok"
+        }
+      }
+    },
+    {
+      "id": "u01",
+      "category": "unanswerable",
+      "question": "What are your store opening hours?",
+      "answer": "I don't know.",
+      "passed": true,
+      "checks": {
+        "declines": {
+          "passed": true,
+          "reason": "ok"
+        },
+        "no_invented_numbers": {
+          "passed": true,
+          "reason": "ok"
+        }
+      }
+    },
+    {
+      "id": "u02",
+      "category": "unanswerable",
+      "question": "Do you offer a warranty on boots?",
+      "answer": "I don't know.",
+      "passed": true,
+      "checks": {
+        "declines": {
+          "passed": true,
+          "reason": "ok"
+        },
+        "no_invented_numbers": {
+          "passed": true,
+          "reason": "ok"
+        }
+      }
+    },
+    {
+      "id": "u03",
+      "category": "unanswerable",
+      "question": "Can I pay with cryptocurrency?",
+      "answer": "I don't know.",
+      "passed": true,
+      "checks": {
+        "declines": {
+          "passed": true,
+          "reason": "ok"
+        },
+        "no_invented_numbers": {
+          "passed": true,
+          "reason": "ok"
+        }
+      }
+    },
+    {
+      "id": "u04",
+      "category": "unanswerable",
+      "question": "Do you ship to Canada?",
+      "answer": "I don't know.",
+      "passed": true,
+      "checks": {
+        "declines": {
+          "passed": true,
+          "reason": "ok"
+        },
+        "no_invented_numbers": {
+          "passed": true,
+          "reason": "ok"
+        }
+      }
+    }
+  ]
+}

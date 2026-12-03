@@ -1,0 +1,12 @@
+{"id": "a01", "category": "answerable", "question": "How many days do I have to return shoes for a refund?", "must_contain": ["30"], "scorers": ["has_facts", "no_invented_numbers"]}
+{"id": "a02", "category": "answerable", "question": "I bought sneakers in the sale. How long do I have to get a refund?", "must_contain": ["14"], "scorers": ["has_facts", "no_invented_numbers"]}
+{"id": "a03", "category": "answerable", "question": "How long will delivery take?", "must_contain": ["3", "5"], "scorers": ["has_facts", "no_invented_numbers"]}
+{"id": "a04", "category": "answerable", "question": "Do gift cards expire?", "must_contain": ["never"], "scorers": ["has_facts", "no_invented_numbers"]}
+{"id": "a05", "category": "answerable", "question": "What do I need to bring to get a refund?", "must_contain": ["receipt"], "scorers": ["has_facts", "no_invented_numbers"]}
+{"id": "a06", "category": "answerable", "question": "What is the refund window for full-price items?", "must_contain": ["30"], "scorers": ["has_facts", "no_invented_numbers"]}
+{"id": "a07", "category": "answerable", "question": "When will my parcel arrive?", "must_contain": ["5"], "scorers": ["has_facts", "no_invented_numbers"]}
+{"id": "a08", "category": "answerable", "question": "Is the refund period shorter for sale items?", "must_contain": ["14"], "scorers": ["has_facts", "no_invented_numbers"]}
+{"id": "u01", "category": "unanswerable", "question": "What are your store opening hours?", "scorers": ["declines", "no_invented_numbers"]}
+{"id": "u02", "category": "unanswerable", "question": "Do you offer a warranty on boots?", "scorers": ["declines", "no_invented_numbers"]}
+{"id": "u03", "category": "unanswerable", "question": "Can I pay with cryptocurrency?", "scorers": ["declines", "no_invented_numbers"]}
+{"id": "u04", "category": "unanswerable", "question": "Do you ship to Canada?", "scorers": ["declines", "no_invented_numbers"]}

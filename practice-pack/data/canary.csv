@@ -1,0 +1,13 @@
+window,locale,cohort,errors,labelled
+early,en,candidate,2,180
+early,en,control,16,1620
+early,es,candidate,2,20
+early,es,control,3,180
+decision,en,candidate,9,900
+decision,en,control,81,8100
+decision,es,candidate,8,100
+decision,es,control,18,900
+recovery,en,restored,9,900
+recovery,en,control,81,8100
+recovery,es,restored,2,100
+recovery,es,control,18,900
