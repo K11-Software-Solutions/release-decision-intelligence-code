@@ -145,9 +145,51 @@ def deepfake():
         failures += not ok
     print("USE AS SOLE GATE" if failures == 0 else "RISK SIGNAL ONLY: route flagged calls to step-up checks")
 
+ALLOWED_LICENCES = {"apache-2.0", "mit", "bsd-3-clause"}
+
+def supplychain():
+    for r in read("models"):
+        blocks, people = [], []
+        if not r["revision"].startswith("pinned"):
+            blocks.append("revision not pinned")
+        if r["file_format"] == "pickle":
+            blocks.append("pickle format can run code on load")
+        if r["hash_match"] != "yes":
+            blocks.append("weights not verified against a published hash")
+        if r["licence"] not in ALLOWED_LICENCES:
+            blocks.append(f"licence {r['licence']} not approved")
+        gap = float(r["claimed_accuracy"]) - float(r["measured_accuracy"])
+        if gap > 0.03:
+            people.append(f"claimed accuracy not reproduced ({gap:+.2f})")
+        verdict = "BLOCK" if blocks else ("NEEDS A PERSON" if people else "SHIP")
+        print(r["model"], verdict, "; ".join(blocks + people) or "all checks passed")
+
+PROXIES = {"postcode_area"}
+
+def jaccard(a, b):
+    a, b = set(a.split(";")), set(b.split(";"))
+    return len(a & b) / len(a | b)
+
+def explain():
+    rows = read("explanations")
+    for name in dict.fromkeys(r["explainer"] for r in rows):
+        part = [r for r in rows if r["explainer"] == name]
+        faithful = sum(float(r["drop_top"]) > float(r["drop_random"]) for r in part) / len(part)
+        stable = sum(jaccard(r["top3"], r["top3_neighbour"]) for r in part) / len(part)
+        sanity = sum(jaccard(r["top3"], r["top3_random_model"]) for r in part) / len(part)
+        proxies = sum(bool(PROXIES & set(r["top3"].split(";"))) for r in part)
+        fails = []
+        if faithful < 0.80: fails.append("not faithful")
+        if stable < 0.70: fails.append("unstable")
+        if sanity > 0.30: fails.append("same reasons for a random model")
+        verdict = "BLOCK" if fails else ("NEEDS A PERSON" if proxies else "SHIP")
+        print(name, f"faithful={faithful:.0%}", f"stability={stable:.2f}", f"random-model overlap={sanity:.2f}",
+              f"proxy reasons={proxies}/{len(part)}", verdict, ", ".join(fails))
+
 if __name__ == "__main__":
     runs = {"invoices":invoices, "recovery":recovery, "privacy":privacy, "pairs":metamorphic, "locales":locales, "canary":canary,
-            "membership":membership, "extraction":extraction, "watermark":watermark, "deepfake":deepfake}
+            "membership":membership, "extraction":extraction, "watermark":watermark, "deepfake":deepfake,
+            "supplychain":supplychain, "explain":explain}
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("lab", choices=["risk", *runs])
     parser.add_argument("--threshold", type=float, default=0.60, help="Risk lab decision threshold.")

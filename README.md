@@ -7,7 +7,7 @@ The book's main labs live in their own repositories, named in each chapter and i
 | Folder | What it contains | Book |
 |---|---|---|
 | `code/` | The companion scripts for Chapters 4, 5, 12, 13, 14, 16, 17, 25, 28 and 29, each with the output recorded for the book | "Companion code" at the end of each of those chapters |
-| `practice-pack/` | The expanded-edition practice pack for Part X (Chapters 30 to 37) and Part XI (Chapters 38 and 39), with the CI examples for Chapters 2 and 18 | Appendix A, "Expanded-edition practice pack" |
+| `practice-pack/` | The expanded-edition practice pack for Part X (Chapters 30 to 37) and Part XI (Chapters 38 to 41), with the CI examples for Chapters 2 and 18 | Appendix A, "Expanded-edition practice pack" |
 
 The book prints the companion scripts in Appendix G, and the PDF carries the practice pack as an attachment. This repository lets you run them without retyping, and it receives fixes.
 

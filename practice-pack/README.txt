@@ -15,6 +15,8 @@ Extract the ZIP into a folder. With Python 3.10+ run one of:
   python labs.py extraction
   python labs.py watermark
   python labs.py deepfake
+  python labs.py supplychain
+  python labs.py explain
 
 Open recovery.html locally to practise the correction, handover and stop tasks.
 It sends nothing and makes no changes to any order. Use the reader's own browser
@@ -31,7 +33,9 @@ the observation for the recovery window. The canary lab replays data offline.
 Chapters 38 and 39 (Part XI): membership.csv holds model scores for training
 members and held-out non-members; extraction.csv holds a red team's surrogate
 agreement at several query budgets; watermark.csv, credentials.csv and
-deepfake.csv hold detection and false-positive counts. All are fictional.
+deepfake.csv hold detection and false-positive counts; models.csv (Chapter 40)
+holds three candidate models' provenance checks; explanations.csv (Chapter 41)
+holds two explainers' outputs. All are fictional.
 This pack covers the expanded-edition exercises only.
 
 Chapter 37. Testing AI Robotics and Autonomous Systems

@@ -1,0 +1,4 @@
+model,publisher,revision,file_format,hash_match,licence,claimed_accuracy,measured_accuracy
+official-base,model vendor,pinned commit,safetensors,yes,apache-2.0,0.88,0.87
+vendor-quantised-int4,quantisation vendor,pinned commit,safetensors,yes,apache-2.0,0.91,0.84
+community-finetune,unknown account,main (unpinned),pickle,not published,research-only,0.93,0.91

@@ -24,7 +24,7 @@ jobs:
       - name: Practice pack exercises run
         working-directory: practice-pack
         run: |
-          for lab in risk invoices recovery privacy pairs locales canary membership extraction watermark deepfake; do
+          for lab in risk invoices recovery privacy pairs locales canary membership extraction watermark deepfake supplychain explain; do
             python labs.py "$lab"
           done
           python robotics_lab.py
