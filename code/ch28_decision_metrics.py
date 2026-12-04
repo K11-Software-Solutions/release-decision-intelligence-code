@@ -1,4 +1,4 @@
-"""Companion code for Chapter 28, "Adopting Release Decision Intelligence in Your Team".
+"""Companion code for Chapter 28, "Adopting and Governing Release Decision Intelligence in Your Team".
 
 Reads a folder of Release Gate decision records (release-decision.json) collected during a
 report-only ("shadow") period and prints the numbers a team needs to decide when to enforce:

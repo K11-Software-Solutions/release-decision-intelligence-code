@@ -1,4 +1,4 @@
-"""Companion code for Chapter 29, "Your Career in AI Quality Engineering".
+"""Companion code for Chapter 29, "Your Career in AI Quality Engineering and Governance".
 
 A release gate for your portfolio. It reads a project folder (your fork of a lab, or your own
 project) and reports, like a release decision, whether a reviewer will find the evidence they
