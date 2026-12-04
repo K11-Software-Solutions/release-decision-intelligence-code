@@ -1,0 +1,32 @@
+1. Overfitting: 60 training tickets, 34 features (4 real, 30 noise)
+
+   epoch  train loss  validation loss
+       1       0.624            0.991
+       3       0.312            0.685
+       5       0.211            0.627
+      10       0.121            0.668
+      20       0.072            0.800
+      40       0.041            0.968
+      60       0.029            1.082
+
+   Validation loss is lowest at epoch 5 (0.627); early stopping would stop there.
+
+   model                train acc  test acc  test loss
+   trained 60 epochs         100%       72%      1.126
+   stopped at epoch 5         93%       71%      0.614
+   Similar test accuracy, but the 60-epoch model is far more confidently wrong.
+
+2. Seeds: the same data, five training seeds (1 to 5), test accuracy
+
+    60 training tickets: 73.2%  73.7%  69.7%  67.5%  71.0%   (spread 6.2 points)
+   400 training tickets: 80.7%  80.8%  80.2%  80.9%  81.2%   (spread 1.0 points)
+
+3. Data leakage: add a feature recorded after the outcome
+
+   clean                test accuracy 82.1%
+   with leaked feature  test accuracy 99.0%
+
+   leakage check, clean (negative control)  nothing flagged
+   leakage check, with leaked feature       feature 34 alone scores 100.0%
+
+   The jump in accuracy is the warning, not the win: feature 34 is only known after escalation.
