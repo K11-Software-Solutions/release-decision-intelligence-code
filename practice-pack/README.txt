@@ -1,4 +1,4 @@
-Release Decision Intelligence | Expanded draft, December 2026
+Release Decision Intelligence for AI Systems | Practice pack, first edition
 All identifiers, responses, scores, user sessions and observations in this practice
 pack are fictional teaching fixtures. No credentials, model or network are needed.
 
@@ -42,7 +42,7 @@ agreement at several query budgets; watermark.csv, credentials.csv and
 deepfake.csv hold detection and false-positive counts; models.csv (Chapter 40)
 holds three candidate models' provenance checks; explanations.csv (Chapter 41)
 holds two explainers' outputs. All are fictional.
-This pack covers the expanded-edition exercises only.
+This pack covers the Part X and XI exercises and the CI examples. Every file is also printed in Appendix G.
 
 Chapter 37. Testing AI Robotics and Autonomous Systems
 Run python robotics_lab.py and python robotics_lab.py --policy range-only.
@@ -50,4 +50,4 @@ Use --trace delayed.csv --case delayed for a tick-level trace.
 Add --gate for a nonzero exit status on any failed scenario.
 The simulation uses fictional parameters and requires no hardware or third-party packages.
 
-Chapters 2 and 18: open ci/ci-example.md and run python ci/demo_gate.py. Source audit and print dependencies: ci/print-compatibility.md.
+Chapters 2 and 18: open ci/ci-example.md and run python ci/demo_gate.py.

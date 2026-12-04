@@ -1,4 +1,4 @@
-"""Score the expanded edition's fictional worked examples. Python 3.10+."""
+"""Score the book's fictional worked examples. Python 3.10+."""
 import argparse
 import csv
 import math
