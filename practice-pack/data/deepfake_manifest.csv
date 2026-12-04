@@ -1,0 +1,6 @@
+kind,group
+synthetic,generator-seen-in-training
+synthetic,generator-unseen
+genuine,wideband-headset
+genuine,mobile-phone
+genuine,mobile-phone-second-language

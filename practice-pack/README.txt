@@ -27,6 +27,12 @@ The invoices directory contains six image-only synthetic PDFs for the vision
 exercise. For real model evaluation, use the same task and enter the observed
 action, cents and page into a fresh copy of data/invoice_results.csv. The script
 only scores supplied observations. The rest of the CSVs work the same way.
+Before deciding, the canary and deepfake labs compare their data with independent
+manifests (data/canary_manifest_*.csv, data/deepfake_manifest.csv) that list every
+required observation. A missing or duplicated row, an unexpected row or a zero
+denominator gives INSUFFICIENT EVIDENCE, and the lab holds exposure, keeps the
+incident open or treats the detector as a risk signal only. Regression tests:
+  python tests/test_missing_evidence.py
 canary.csv contains cumulative early and decision snapshots and a separate
 recovery window: never add the first two snapshots together. routing.csv holds
 the observation for the recovery window. The canary lab replays data offline.

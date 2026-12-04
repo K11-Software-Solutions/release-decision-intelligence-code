@@ -1,0 +1,21 @@
+$ python ch49_deterministic_gate.py sample --seed 49
+recorded 50 cases x 4 runs for 3 candidates (seed 49)
+
+$ python ch49_deterministic_gate.py decide
+policy: pass rate >= 90% at 95% confidence
+
+rc-a  SHIP            196/200 = 98.0%, 95% interval 95.0% to 99.2%
+      naive gate: ship    evidence + policy fingerprint 4bc08c71e38b
+rc-b  BLOCK           167/200 = 83.5%, 95% interval 77.7% to 88.0%
+      naive gate: block   evidence + policy fingerprint 69abc11a0611
+rc-c  NEEDS A PERSON  186/200 = 93.0%, 95% interval 88.6% to 95.8%
+      naive gate: ship    evidence + policy fingerprint 845a07276fed
+
+$ python ch49_deterministic_gate.py simulate --seed 49
+10,000 fresh samples of 200 runs per candidate; threshold 90%
+
+            true   interval gate             naive gate
+candidate   rate   ship   person  block      ship   block
+rc-a        97%   98.0%   2.0%   0.0%    100.0%   0.0%
+rc-b        80%    0.0%   1.8%  98.2%      0.0% 100.0%
+rc-c        91%    4.7%  94.6%   0.7%     73.6%  26.4%

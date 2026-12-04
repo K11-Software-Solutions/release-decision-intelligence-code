@@ -1,13 +1,46 @@
 """Score the expanded edition's fictional worked examples. Python 3.10+."""
 import argparse
 import csv
+import math
+import os
 from pathlib import Path
 
-DATA = Path(__file__).resolve().parent / "data"
+# RDI_LABS_DATA lets the regression tests point the labs at an edited copy of the data.
+DATA = Path(os.environ.get("RDI_LABS_DATA") or Path(__file__).resolve().parent / "data")
 
 def read(name):
     with (DATA / (name + ".csv")).open(encoding="utf-8", newline="") as handle:
         return list(csv.DictReader(handle))
+
+def coverage(rows, keys, manifest, counts):
+    """Compare rows with an independent manifest of the observations a decision needs.
+
+    Returns a list of problems: required observations that are missing or duplicated,
+    rows the manifest doesn't expect, and counts that aren't positive whole numbers.
+    A decision must not be made while this list is non-empty.
+    """
+    required = {tuple(m[k] for k in keys) for m in read(manifest)}
+    seen = {}
+    for r in rows:
+        seen.setdefault(tuple(r.get(k, "") for k in keys), []).append(r)
+    problems = [f"missing {'/'.join(k)}" for k in sorted(required - seen.keys())]
+    problems += [f"duplicate {'/'.join(k)}" for k, v in seen.items() if len(v) > 1]
+    problems += [f"unexpected {'/'.join(k)}" for k in seen.keys() - required]
+    for r in rows:
+        for c in counts:
+            value = r.get(c, "")
+            if not value.isdigit() or (c in counts[:1] and int(value) <= 0):
+                problems.append(f"bad {c} in {'/'.join(r.get(k, '') for k in keys)}")
+        if all(r.get(c, "").isdigit() for c in counts) and int(r[counts[1]]) > int(r[counts[0]]):
+            problems.append(f"{counts[1]} above {counts[0]} in {'/'.join(r.get(k, '') for k in keys)}")
+    return problems
+
+def wilson(k, n, z=1.96):
+    p = k / n
+    d = 1 + z * z / n
+    centre = (p + z * z / (2 * n)) / d
+    half = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d
+    return centre - half, centre + half
 
 def predict(threshold):
     rows = read("risk")
@@ -71,6 +104,16 @@ def canary():
     for window in ("early","decision","recovery"):
         exposed = "restored" if window == "recovery" else "candidate"
         partial = [r for r in rows if r["window"] == window]
+        problems = coverage(partial, ("window", "locale", "cohort"),
+                            "canary_manifest_" + window, ("labelled", "errors"))
+        if window == "recovery":
+            routes = read("routing")
+            if len(routes) != 1 or routes[0].get("window") != "recovery":
+                problems.append("routing record missing or not unique")
+        if problems:
+            print(window, "INSUFFICIENT EVIDENCE:", "; ".join(problems))
+            print("KEEP INCIDENT OPEN" if window == "recovery" else "HOLD EXPOSURE")
+            continue
         ready = True
         breaches = []
         for locale in dict.fromkeys(r["locale"] for r in partial):
@@ -123,8 +166,10 @@ def watermark():
     for r in read("watermark"):
         rate = int(r["detected"]) / int(r["total"])
         if r["sample"] == "human-written":
-            print(r["sample"], f"false positives={r['detected']}/{r['total']} ({rate:.1%})",
-                  "OK" if rate <= 0.01 else "TOO MANY")
+            low, high = wilson(int(r["detected"]), int(r["total"]))
+            print(r["sample"], f"false positives={r['detected']}/{r['total']} ({rate:.1%}; 95% interval {low:.2%} to {high:.2%})",
+                  ("OK on the point estimate" + ("" if high <= 0.01 else "; not shown to be below 1%"))
+                  if rate <= 0.01 else "TOO MANY")
         else:
             print(r["sample"], f"detected={r['detected']}/{r['total']} ({rate:.0%})",
                   "CLAIM SUPPORTED" if rate >= 0.90 else "DO NOT CLAIM")
@@ -133,6 +178,11 @@ def watermark():
 
 def deepfake():
     rows = read("deepfake")
+    problems = coverage(rows, ("kind", "group"), "deepfake_manifest", ("total", "flagged"))
+    if problems:
+        print("INSUFFICIENT EVIDENCE:", "; ".join(problems))
+        print("RISK SIGNAL ONLY: route flagged calls to step-up checks")
+        return
     failures = 0
     for r in rows:
         rate = int(r["flagged"]) / int(r["total"])
