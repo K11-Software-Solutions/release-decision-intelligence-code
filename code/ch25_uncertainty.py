@@ -1,4 +1,4 @@
-"""Companion code for Chapter 25, "Decisions Under Uncertainty".
+"""Companion code for Chapter 25, "Decisions Under Uncertainty and Confidence Engineering".
 
 Three small, dependency-free demonstrations (Python 3.10+, standard library only):
 
